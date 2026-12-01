@@ -71,7 +71,7 @@ beforeAll(async () => {
   await expect(amplifierComparison).toMatchSvgSnapshot(import.meta.path, "u102")
 }, 30_000)
 
-test.failing("TI U102 retains its six active-mode pins and wire connections", () => {
+test("TI U102 retains its six active-mode pins and wire connections", () => {
   const component = circuitJson.find(
     (element) =>
       element.type === "schematic_component" &&
@@ -112,7 +112,7 @@ test.failing("TI U102 retains its six active-mode pins and wire connections", ()
   }
 })
 
-test.failing("active modes select graphics and inherited records without losing shared records", () => {
+test("active modes select graphics and inherited records without losing shared records", () => {
   for (const currentPartId of [1, 2]) {
     for (const currentDisplayMode of [undefined, 0, 1, 2]) {
       const activeMode = currentDisplayMode ?? 0

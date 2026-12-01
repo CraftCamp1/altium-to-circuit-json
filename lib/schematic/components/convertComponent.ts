@@ -31,9 +31,14 @@ export function convertComponent(
   handledRecords.add(componentRecord)
   const ownedRecords = document.index.getOwnedRecords(componentRecord)
   for (const ownedRecord of ownedRecords) handledRecords.add(ownedRecord)
-  const currentPartId = componentRecord.currentPartId ?? 1
   const visibleOwnedRecords = ownedRecords.filter((record) =>
-    isOwnedRecordVisible(record, currentPartId),
+    isOwnedRecordVisible(
+      {
+        ownerPartId: record.getNumber("OWNERPARTID"),
+        ownerPartDisplayMode: record.getNumber("OWNERPARTDISPLAYMODE"),
+      },
+      componentRecord,
+    ),
   )
   const pins = visibleOwnedRecords.filter(
     (record): record is AltiumSchPinRecord =>
