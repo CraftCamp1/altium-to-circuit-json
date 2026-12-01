@@ -35,7 +35,7 @@ beforeAll(async () => {
   )
 }, 30_000)
 
-test.failing("SimpleFOC Mini keeps named nets separate and retains intended pin connections", () => {
+test("SimpleFOC Mini keeps named nets separate and retains intended pin connections", () => {
   const nets = circuitJson.filter((element) => element.type === "source_net")
   const traces = circuitJson.filter(
     (element) => element.type === "source_trace",
@@ -93,7 +93,7 @@ test.failing("SimpleFOC Mini keeps named nets separate and retains intended pin 
   }
 })
 
-test.failing("zero-length segments match only their coincident point within tolerance", () => {
+test("zero-length segments match only their coincident point within tolerance", () => {
   for (const start of [
     { x: 0, y: 0 },
     { x: 608.12, y: 330.9767 },
