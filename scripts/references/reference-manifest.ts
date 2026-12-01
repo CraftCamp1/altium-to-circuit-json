@@ -226,6 +226,22 @@ const tiSchematicHashes: Record<string, string> = {
 export const ZIP_BUNDLES: ZipBundleSpec[] = [
   {
     archiveSha256:
+      "fc6764cb380ebd19759daee70711dcec77569da22a8b383be90ccc10619f526c",
+    nestedArchives: [],
+    outputs: [
+      {
+        archivePath:
+          "MSP-EXP430G2ET_Hardware_Design_Files/Hardware/Cad Source Files/MCU021_V1.0_ezFET_Host.SchDoc",
+        filename: "ti-msp-exp430g2et-ezfet-host.SchDoc",
+        sha256:
+          "054889f7d379a6bdde29621fde8a51f701ca47ee7e5889415ba06539113cad43",
+      },
+    ],
+    source: "Texas Instruments MSP-EXP430G2ET v1.0 design files SLAR153",
+    url: "https://www.ti.com/lit/zip/slar153",
+  },
+  {
+    archiveSha256:
       "7ff2ca881779f51b9fcb83e041bd06125fc2cb91ba5111c8d360b9df1a651413",
     nestedArchives: [
       {
