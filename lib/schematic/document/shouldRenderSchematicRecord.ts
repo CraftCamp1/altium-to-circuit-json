@@ -2,6 +2,7 @@ import {
   type AltiumRecord,
   AltiumSchImplementationParameterRecord,
 } from "altiumts"
+import { isOwnedRecordVisible } from "../components/isOwnedRecordVisible"
 import type { SchematicContext } from "./types"
 
 export function shouldRenderSchematicRecord(
@@ -27,13 +28,7 @@ export function shouldRenderSchematicRecord(
     }
 
     if (parent.recordKind === "1") {
-      const currentPartId = parent.getNumber("CURRENTPARTID") ?? 1
-      return (
-        (ownerPartId === undefined ||
-          ownerPartId <= 0 ||
-          ownerPartId === currentPartId) &&
-        (ownerPartDisplayMode === undefined || ownerPartDisplayMode === 0)
-      )
+      return isOwnedRecordVisible({ ownerPartId, ownerPartDisplayMode }, parent)
     }
     current = parent
   }

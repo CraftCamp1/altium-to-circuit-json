@@ -1,15 +1,21 @@
 import type { AltiumRecord } from "altiumts"
 
 export function isOwnedRecordVisible(
-  record: AltiumRecord,
-  currentPartId: number,
+  {
+    ownerPartId,
+    ownerPartDisplayMode,
+  }: {
+    ownerPartId: number | undefined
+    ownerPartDisplayMode: number | undefined
+  },
+  componentRecord: AltiumRecord,
 ): boolean {
-  const ownerPartId = record.getNumber("OWNERPARTID")
-  const ownerPartDisplayMode = record.getNumber("OWNERPARTDISPLAYMODE")
+  const currentPartId = componentRecord.getNumber("CURRENTPARTID") ?? 1
+  const currentDisplayMode = componentRecord.getNumber("DISPLAYMODE") ?? 0
+  // Non-positive part IDs are shared across the component's parts and modes.
+  if (ownerPartId !== undefined && ownerPartId <= 0) return true
   return (
-    (ownerPartId === undefined ||
-      ownerPartId <= 0 ||
-      ownerPartId === currentPartId) &&
-    (ownerPartDisplayMode === undefined || ownerPartDisplayMode === 0)
+    (ownerPartId === undefined || ownerPartId === currentPartId) &&
+    (ownerPartDisplayMode ?? 0) === currentDisplayMode
   )
 }
